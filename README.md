@@ -1,118 +1,217 @@
-# One Piece — Gear 5 Hover Reveal
+One Piece — Gear 5 Hover Reveal
 
-An interactive hero banner where moving your cursor over **Monkey D. Luffy** carves a glowing comet trail that reveals **Gear 5 (Nika) Luffy** underneath. Built with a single HTML5 `<canvas>`, no frameworks, no build step.
+«An interactive HTML5 Canvas experiment where moving the cursor across Monkey D. Luffy reveals Gear 5 (Nika) Luffy through a glowing comet trail animation. Built using vanilla JavaScript with no frameworks or build tools.»
 
-The effect uses a smoothed (lerped) cursor that trails a fading line of circles. Those circles act as a mask: the top image is composited *into* the trail shape with `source-in`, so the second image appears in a tapering comet that streaks behind the pointer — finished with a white-gold "awakening" glow on the cursor head.
-
----
-
-## Demo
-
-Open `one-piece-gear5-reveal.html` in any modern browser and move your mouse across the screen. On touch devices, drag a finger across the image.
+"HTML5" (https://img.shields.io/badge/HTML5-Canvas-orange)
+"JavaScript" (https://img.shields.io/badge/JavaScript-ES6-yellow)
+"Responsive" (https://img.shields.io/badge/Responsive-Yes-brightgreen)
+"License" (https://img.shields.io/badge/License-MIT-blue)
 
 ---
 
-## Features
+🌐 Live Demo
 
-- **Comet-trail reveal** — 60-point smoothed trail masks the hidden image into a tapering streak.
-- **Awakening glow** — white-gold radial glow on the cursor head for the Gear 5 reveal moment.
-- **Black overlay** — both layers are darkened with a configurable transparent overlay for a moody look.
-- **One Piece theming** — layered "ONE PIECE" wordmark, Bangers/Bebas display fonts, straw-hat gold vs. Nika purple color split.
-- **Responsive `cover` fitting** — images fill any screen ratio without stretching, scaled for device pixel ratio.
-- **Self-contained** — images are embedded as base64, so the single HTML file runs offline with no external assets (except Google Fonts).
+Demo: https://krishna-sahu0-0.github.io/One-Piece/
+
+Repository: https://github.com/Krishna-Sahu0-0/One-Piece.git
 
 ---
 
-## Quick start
+assets/
+├── preview.png
+└── demo.gif
 
-1. Download `one-piece-gear5-reveal.html`.
-2. Double-click it, or open it in a browser.
 
-That's it — there is no install step and no server required. An internet connection is only needed the first time, to load the Google Fonts.
+✨ Features
+
+- Interactive cursor-driven reveal effect using HTML5 Canvas.
+- Smooth comet trail generated from a lerped (interpolated) cursor.
+- Offscreen canvas masking using "globalCompositeOperation = "source-in"".
+- Dynamic white-gold "awakening" glow rendered with radial gradients.
+- Dark overlay for improved visual contrast and cinematic appearance.
+- Responsive image scaling with "cover"-style rendering.
+- High-DPI (Retina) display support using device pixel ratio scaling.
+- Touch interaction support for mobile and tablet devices.
+- No frameworks, dependencies, or build tools required.
+- Self-contained frontend project with a lightweight architecture.
 
 ---
 
-## Using your own images
+🚀 Technologies Used
 
-The shipped file embeds the two images as base64 data URIs. To swap in your own art, replace the two `Image` sources in the `<script>` block.
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- HTML5 Canvas API
+- requestAnimationFrame
+- Offscreen Canvas Rendering
 
-For a **production / project** setup, point them at real files instead of base64:
+---
 
-```js
-const bottom = new Image(); // revealed on hover (Gear 5)
-const top    = new Image(); // shown by default (base Luffy)
+📂 Project Structure
 
-bottom.src = './images/luffy-gear5.jpg';
-top.src    = './images/luffy-base.jpg';
-```
+one-piece-gear5-hover-reveal/
+│
+├── index.html
+├── README.md
+├── LICENSE
+├── images/
+│   ├── luffy-base.jpg
+│   └── luffy-gear5.jpg
+│
+└── assets/
+    ├── preview.png
+    └── demo.gif
 
-The drawing loop already waits for **both** images to load before it starts:
+---
 
-```js
+⚙️ Getting Started
+
+Clone the repository:
+
+git clone https://github.com/Krishna-Sahu0-0/One-Piece.git
+
+Navigate into the project:
+
+cd one-piece-gear5-hover-reveal
+
+Open "index.html" in any modern web browser.
+
+No installation, package manager, or development server is required.
+
+---
+
+🖱️ How It Works
+
+The animation is built entirely with the HTML5 Canvas API.
+
+1. The Gear 5 image is rendered as the background layer.
+2. A smoothed cursor position is calculated using linear interpolation (LERP).
+3. Cursor positions are stored in a fixed-length trail buffer.
+4. Each trail point is rendered as a gradually shrinking circle on an offscreen canvas.
+5. The Base Luffy image is composited onto the trail mask using "source-in".
+6. The masked canvas is drawn over the background.
+7. A glowing radial gradient is rendered at the cursor head to create the "awakening" effect.
+8. The animation updates continuously using "requestAnimationFrame" for smooth 60 FPS rendering.
+
+---
+
+🛠️ Customization
+
+The animation behavior can be adjusted by modifying a few constants.
+
+Parameter| Purpose
+"TRAIL_LENGTH"| Controls the length of the comet trail.
+"HEAD_RADIUS"| Sets the reveal radius around the cursor.
+Cursor smoothing factor| Controls cursor lag and animation smoothness.
+"OVERLAY"| Adjusts scene darkness.
+Glow gradient| Changes the color and intensity of the awakening effect.
+
+Example:
+
+const OVERLAY = "rgba(0,0,0,0.55)";
+
+For a snappier trail:
+
+smooth.x += (mouse.x - smooth.x) * 0.22;
+smooth.y += (mouse.y - smooth.y) * 0.22;
+
+---
+
+🎨 Replacing the Images
+
+Replace the image sources with your own artwork.
+
+const bottom = new Image();
+const top = new Image();
+
+bottom.src = "./images/luffy-gear5.jpg";
+top.src = "./images/luffy-base.jpg";
+
+Ensure both images finish loading before starting the render loop.
+
 let loaded = 0;
-const onLoad = () => { if (++loaded === 2) draw(); };
+
+const onLoad = () => {
+    if (++loaded === 2) draw();
+};
+
 bottom.onload = onLoad;
 top.onload = onLoad;
-```
-
-> Note: `top` is the image you see at rest; `bottom` is the one revealed inside the trail.
 
 ---
 
-## Tuning
+📱 Browser Support
 
-All the knobs live at the top of the `<script>` block or inside the `draw()` loop.
+Tested on the latest versions of:
 
-| What | Where | Default | Effect |
-|------|-------|---------|--------|
-| Trail length | `const TRAIL_LENGTH` | `60` | Longer = longer comet tail |
-| Reveal size | `let HEAD_RADIUS` | `~190` (auto-scaled) | Radius of the revealed circle |
-| Cursor smoothing | `smooth.x += (mouse.x - smooth.x) * 0.13` | `0.13` | Lower = more lag/drift in the trail |
-| Darkness | `const OVERLAY` | `'rgba(0,0,0,0.42)'` | Higher alpha = darker scene |
-| Glow color | radial gradient in `draw()` | white-gold | The "awakening" head glow |
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
 
-**Examples**
+Requires support for:
 
-- Darker mood: `const OVERLAY = 'rgba(0,0,0,0.6)';`
-- Subtle overlay: `const OVERLAY = 'rgba(0,0,0,0.25)';`
-- Snappier cursor: change `0.13` to `0.22`.
+- HTML5 Canvas
+- requestAnimationFrame
+- Canvas 2D API
 
 ---
 
-## How it works
+💡 Learning Highlights
 
-1. The **bottom** image (Gear 5) is drawn to the visible canvas, then darkened with the overlay.
-2. Every frame, the smoothed cursor position is pushed to the front of a `trail` array (capped at `TRAIL_LENGTH`).
-3. On an **offscreen canvas**, each trail point is drawn as a black circle that shrinks and fades toward the tail.
-4. The **top** image (base Luffy) is composited onto that offscreen canvas with `globalCompositeOperation = 'source-in'`, so it only appears where the trail circles are.
-5. The offscreen result is drawn over the visible canvas — base Luffy now shows only inside the comet, with Gear 5 everywhere else.
-6. A `lighter`-blended radial gradient is drawn at the head for the glow.
+This project demonstrates practical frontend graphics programming concepts, including:
 
-```
-bottom image ──► visible canvas (+ overlay)
-trail circles ──► offscreen canvas
-top image ──► offscreen canvas (source-in mask)
-offscreen ──► visible canvas
-glow ──► visible canvas (lighter blend)
-```
+- Canvas rendering
+- Animation loops
+- Cursor interpolation (LERP)
+- Masking with compositing operations
+- Offscreen rendering
+- Radial gradients
+- Responsive canvas rendering
+- Device Pixel Ratio scaling
+- Interactive UI effects
+- Performance-conscious animation
 
 ---
 
-## Browser support
+🚀 Future Improvements
 
-Works in all current versions of Chrome, Edge, Firefox, and Safari. Requires Canvas 2D and `requestAnimationFrame` (universally supported). Touch is supported via `touchmove`.
-
-
-```
-
----
-
-## Credits & licensing
-
-- Code: free to use and modify for your own projects.
-- **Artwork & "One Piece" / characters**: One Piece is created by Eiichiro Oda; all character art and trademarks belong to their respective rights holders. The images here are fan/demo assets — replace them with art you have the right to use before publishing.
-- The official One Piece logo typeface is proprietary and is **not** bundled; the wordmark in this demo is a CSS approximation using the free [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy) font. For an exact logo, drop in a transparent PNG of the official wordmark and swap the `.logo .op` text for an `<img>`.
+- Adjustable animation settings panel.
+- Multiple reveal effects.
+- Animated particle system.
+- Audio interaction.
+- Keyboard controls.
+- Fullscreen mode.
+- Theme customization.
+- Image upload support.
+- Progressive Web App (PWA) version.
 
 ---
 
-*Made as a canvas hover-reveal experiment. Set sail. 🏴‍☠️*
+⚠️ Disclaimer
+
+One Piece, Monkey D. Luffy, Gear 5, and related characters are the intellectual property of Eiichiro Oda, Shueisha, and Toei Animation.
+
+This project is a non-commercial fan-made technical demonstration intended solely to showcase HTML5 Canvas programming techniques. Replace the included artwork with assets you own or are licensed to use before publishing commercial work.
+
+---
+
+📄 License
+
+This project's source code is available under the MIT License.
+
+Artwork, logos, and character images are not included under the project license and remain the property of their respective copyright holders.
+
+---
+
+👨‍💻 Author
+
+Krishna
+
+- GitHub: https://github.com/YOUR_USERNAME
+- LinkedIn: https://linkedin.com/in/YOUR_LINKEDIN
+
+---
+
+If you found this project interesting, consider giving it a ⭐ on GitHub.
