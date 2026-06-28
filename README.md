@@ -3,8 +3,11 @@ One Piece — Gear 5 Hover Reveal
 «An interactive HTML5 Canvas experiment where moving the cursor across Monkey D. Luffy reveals Gear 5 (Nika) Luffy through a glowing comet trail animation. Built using vanilla JavaScript with no frameworks or build tools.»
 
 "HTML5" (https://img.shields.io/badge/HTML5-Canvas-orange)
+
 "JavaScript" (https://img.shields.io/badge/JavaScript-ES6-yellow)
+
 "Responsive" (https://img.shields.io/badge/Responsive-Yes-brightgreen)
+
 "License" (https://img.shields.io/badge/License-MIT-blue)
 
 ---
